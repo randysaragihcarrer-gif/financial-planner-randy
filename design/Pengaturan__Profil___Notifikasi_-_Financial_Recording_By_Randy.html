@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {"colors": {"on-tertiary-fixed-variant": "#5d4127", "on-primary-container": "#7b83a0", "secondary-fixed": "#6ffbbe", "outline": "#76767e", "secondary-container": "#6cf8bb", "inverse-on-surface": "#f3f0f2", "on-primary-fixed": "#131a33", "primary-container": "#131a33", "background": "#fcf8fb", "on-secondary": "#ffffff", "surface-dim": "#dcd9dc", "inverse-primary": "#bec5e5", "error": "#ba1a1a", "surface-variant": "#e4e2e4", "surface": "#fcf8fb", "surface-container-lowest": "#ffffff", "tertiary-fixed": "#ffdcc1", "inverse-surface": "#303032", "on-tertiary-container": "#a07d5f", "secondary": "#006c49", "on-tertiary-fixed": "#2c1603", "error-container": "#ffdad6", "on-secondary-fixed-variant": "#005236", "primary-fixed": "#dbe1ff", "primary-fixed-dim": "#bec5e5", "on-background": "#1b1b1d", "on-surface": "#1b1b1d", "on-secondary-container": "#00714d", "on-primary": "#ffffff", "surface-tint": "#565d79", "surface-container-high": "#eae7ea", "surface-container": "#f0edef", "surface-container-low": "#f6f3f5", "on-tertiary": "#ffffff", "outline-variant": "#c6c6ce", "secondary-fixed-dim": "#4edea3", "tertiary": "#000000", "on-secondary-fixed": "#002113", "on-surface-variant": "#45464d", "on-error": "#ffffff", "tertiary-container": "#2c1603", "tertiary-fixed-dim": "#e8bf9d", "surface-container-highest": "#e4e2e4", "surface-bright": "#fcf8fb", "on-primary-fixed-variant": "#3e4660", "primary": "#000000", "on-error-container": "#93000a"}, "borderRadius": {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"}, "spacing": {"gutter": "1.5rem", "margin": "2rem", "space-xl": "2.5rem", "space-md": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-lg": "1.5rem"}, "fontFamily": {"headline-lg": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"], "tabular-nums": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "label-md": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "headline-xl": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-sm": ["Plus Jakarta Sans"]}, "fontSize": {"headline-lg": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "600"}], "headline-md": ["22px", {"lineHeight": "28px", "fontWeight": "600"}], "tabular-nums": ["14px", {"lineHeight": "20px", "fontWeight": "600"}], "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}], "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}], "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "500"}], "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}], "headline-xl": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "700"}], "headline-sm": ["18px", {"lineHeight": "24px", "fontWeight": "600"}], "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}]}}}};</script><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface font-body text-on-surface"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low z-50 flex flex-col pt-6 pb-8 shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="px-6 mb-8 flex items-center justify-between"><span class="text-headline-sm font-headline text-on-surface">Fintech by Randy</span><span class="material-symbols-outlined text-on-surface-variant cursor-pointer">chevron_left</span></div><nav class="flex-1 px-4 space-y-1 overflow-y-auto" data-active-classes="bg-primary text-on-primary font-bold shadow-sm"><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">dashboard</span><span data-i18n="dashboard">Dashboard</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="transaksi" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">receipt_long</span><span data-i18n="transactions">Transaksi</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="uang-masuk" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">south_west</span><span data-i18n="income">Uang Masuk</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="uang-keluar" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">north_east</span><span data-i18n="expense">Uang Keluar</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="transfer-antar-rekening" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">sync_alt</span><span data-i18n="transfer">Transfer Antar Rekening</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="rekening-dompet" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">account_balance_wallet</span><span data-i18n="accounts">Rekening &amp; Dompet</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="cicilan-tagihan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">payments</span><span data-i18n="bills">Cicilan &amp; Tagihan</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="tabungan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">savings</span><span data-i18n="savings">Tabungan</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="utang-piutang" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">handshake</span><span data-i18n="debts">Utang &amp; Piutang</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="anggaran-bulanan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">pie_chart</span><span data-i18n="budget">Anggaran Bulanan</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="laporan-keuangan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">description</span><span data-i18n="reports">Laporan Keuangan</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="analisis" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">analytics</span><span data-i18n="analytics">Analisis</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="kalender" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">calendar_month</span><span data-i18n="calendar">Kalender</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="kategori" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">label</span><span data-i18n="categories">Kategori</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="notifikasi" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">notifications</span><span data-i18n="notifications">Notifikasi</span></a><a class="flex items-center px-4 py-3 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="pengaturan" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">settings</span><span data-i18n="settings">Pengaturan</span></a></nav><div class="px-4 pt-4 border-t border-surface-variant/20"><a class="flex items-center px-4 py-3 rounded-xl text-error hover:bg-error-container/20 transition-all" data-path="logout" href="#"><span class="material-symbols-outlined mr-3 text-[20px]">logout</span><span data-i18n="logout">Keluar</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-20 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-8 flex items-center justify-between"><div class="flex items-center gap-4 text-on-surface-variant text-body-md"><span class="material-symbols-outlined text-[20px]">calendar_today</span><span data-i18n="date">Kamis, 24 Oktober 2024</span></div><div class="flex items-center gap-4"><button class="bg-primary text-on-primary px-4 py-2 rounded-xl text-label-md font-medium flex items-center gap-2 hover:opacity-90 transition-opacity"><span class="material-symbols-outlined text-[18px]">add</span><span data-i18n="quick_add">Quick Add</span></button><div class="relative flex items-center justify-center w-10 h-10 rounded-full bg-surface-container-high cursor-pointer"><span class="material-symbols-outlined text-on-surface text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-error"></span></div><!-- Language & Currency Controls -->
+<div class="flex items-center gap-2 bg-surface-container-high p-1 rounded-xl"><select class="bg-transparent text-on-surface text-label-md font-medium px-2 py-1 outline-none cursor-pointer" id="language-select"><option class="bg-surface text-on-surface" value="id">ID</option><option class="bg-surface text-on-surface" value="en">EN</option></select><div class="w-px h-4 bg-outline-variant/40"></div><div class="flex items-center gap-1 px-2 py-1 text-label-md font-medium text-on-surface bg-surface rounded-lg shadow-sm"><span class="text-xs text-on-surface-variant">IDR</span><span>Rp</span></div></div><div class="flex items-center gap-3 pl-2 border-l border-outline-variant/30"><div class="w-9 h-9 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="hidden md:block text-left"><div class="text-label-md font-semibold text-on-surface">Randy</div><div class="text-body-sm text-on-surface-variant" data-i18n="pro_member">Pro Member</div></div></div></div></header><main class="relative pt-20 bg-surface min-h-screen p-margin"><div class="flex flex-col w-full pb-16">
+<!-- Top Hero & Breadcrumbs -->
+<div class="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">Settings &amp; Center</span>
+<span class="text-outline-variant">•</span>
+<span class="text-label-sm font-label-sm text-secondary flex items-center gap-1 font-semibold">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+          Firestore Sync: Active (SHA-256 Verified)
+        </span>
+</div>
+<h1 class="text-headline-xl font-headline-xl text-on-surface">Pusat Akun, Notifikasi &amp; Kalender</h1>
+<p class="text-body-md text-on-surface-variant mt-1">Kelola preferensi akun profil, perangkat terdaftar FCM, konfigurasi pengingat, dan jadwal keuangan dalam satu kendali.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center gap-2 bg-surface-container-high px-4 py-2 rounded-xl text-label-md">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary animate-pulse"></span>
+<span class="text-on-surface font-semibold">FCM Token Synced</span>
+</div>
+</div>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex items-center gap-2 bg-surface-container-low p-1.5 rounded-2xl mb-8 overflow-x-auto shadow-sm">
+<button class="flex items-center gap-2 px-5 py-3 rounded-xl font-label-md transition-all bg-primary text-on-primary shadow-sm whitespace-nowrap" id="btn-profile" onclick="switchTab('profile')">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span>Profil &amp; Keamanan</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-xl font-label-md transition-all text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap" id="btn-notifications" onclick="switchTab('notifications')">
+<span class="material-symbols-outlined text-[18px]">notifications</span>
+<span>Pusat Notifikasi &amp; FCM</span>
+<span class="bg-error text-on-error text-xs px-2 py-0.5 rounded-full font-bold">3</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-xl font-label-md transition-all text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap" id="btn-preferences" onclick="switchTab('preferences')">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+<span>Pengaturan &amp; PWA</span>
+</button>
+<button class="flex items-center gap-2 px-5 py-3 rounded-xl font-label-md transition-all text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap" id="btn-calendar" onclick="switchTab('calendar')">
+<span class="material-symbols-outlined text-[18px]">calendar_month</span>
+<span>Kalender Keuangan</span>
+</button>
+</div>
+<!-- TAB 1: Profile & Security -->
+<div class="tab-content grid grid-cols-1 lg:grid-cols-3 gap-8" id="tab-profile">
+<!-- Left Column: Avatar & Quick Info -->
+<div class="flex flex-col gap-6">
+<div class="bg-surface-container-low p-6 rounded-3xl shadow-sm flex flex-col items-center text-center relative overflow-hidden">
+<div class="absolute top-4 right-4 bg-secondary/10 text-secondary px-3 py-1 rounded-full text-label-sm font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> CFO
+        </div>
+<div class="relative w-28 h-28 rounded-full mb-4 group cursor-pointer">
+<img class="w-full h-full object-cover rounded-full shadow-md" data-alt="Portrait of Randy, Chief Financial Officer, professional studio lighting, clean minimal corporate background, high resolution profile photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCNym9Gt1i6b8gHu6f01s6ibJpTRSMnx2gJB0DVrUOkS7JcrvidoSBmbA_PYuV6LT4aFiZP6LLVhbDzc9qcXC83aihKHolMVXANvwo4gAIGNlr-CIbbocpVXEGDSoi6XpOg1tYV4UN7CPQ4HbLs7fWvehUvxI8MTHEFLUfWJQFqFngF9PFIgoX4xpUc_0GnNmp-Fu0AExoDRzxdvROzbovecpOuTGfeqVgbLyNTe-w"/>
+<div class="absolute inset-0 bg-primary/40 rounded-full opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-[28px]">photo_camera</span>
+</div>
+</div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Randy</h3>
+<p class="text-body-md text-on-surface-variant">@randy_cfo</p>
+<span class="mt-2 bg-primary-container text-inverse-primary px-3 py-1 rounded-lg text-label-sm font-mono">UID: fcm_usr_998273x</span>
+<div class="w-full mt-6 pt-6 border-t border-surface-variant/20 flex flex-col gap-3">
+<button class="w-full bg-surface-container-high text-on-surface py-2.5 rounded-xl text-label-md font-semibold hover:bg-surface-container transition-colors flex items-center justify-center gap-2" onclick="openAvatarModal()">
+<span class="material-symbols-outlined text-[18px]">upload</span> Ganti Foto Profil
+          </button>
+<button class="w-full bg-secondary text-on-secondary py-2.5 rounded-xl text-label-md font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2" onclick="triggerSync()">
+<span class="material-symbols-outlined text-[18px]">sync</span> Sinkronisasi Firebase
+          </button>
+</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-3xl shadow-sm">
+<h4 class="text-headline-sm font-headline-sm text-on-surface mb-3">Keamanan Sesi</h4>
+<div class="space-y-3 text-body-md text-on-surface-variant">
+<div class="flex justify-between items-center">
+<span>Last Login</span>
+<span class="font-semibold text-on-surface">Hari ini, 08:30 WIB</span>
+</div>
+<div class="flex justify-between items-center">
+<span>IP Address</span>
+<span class="font-semibold text-on-surface font-mono">182.253.11.90</span>
+</div>
+<div class="flex justify-between items-center">
+<span>2FA Status</span>
+<span class="text-secondary font-semibold flex items-center gap-1"><span class="material-symbols-outlined text-[16px]">check_circle</span> Aktif</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Form Fields -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<div class="bg-surface-container-low p-8 rounded-3xl shadow-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px]">badge</span> Informasi Pribadi &amp; Akun
+        </h3>
+<form class="space-y-6" onsubmit="event.preventDefault(); showToast('Profil berhasil diperbarui dan disinkronkan!');">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Nama Lengkap</label>
+<input class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" type="text" value="Randy"/>
+</div>
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Username</label>
+<input class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" type="text" value="randy_cfo"/>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Alamat Email (Terverifikasi)</label>
+<div class="flex gap-3">
+<input class="flex-1 bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" type="email" value="randy.cfo@fintech-recording.id"/>
+<button class="bg-secondary/10 text-secondary px-4 py-3 rounded-xl text-label-md font-semibold whitespace-nowrap" type="button">Terverifikasi</button>
+</div>
+</div>
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Nomor Telepon / WhatsApp</label>
+<input class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" type="text" value="+62 812-3456-7890"/>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl text-label-md font-semibold hover:opacity-90 transition-opacity flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">save</span> Simpan Perubahan
+            </button>
+</div>
+</form>
+</div>
+<div class="bg-surface-container-low p-8 rounded-3xl shadow-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-[24px]">lock</span> Ganti Kata Sandi
+        </h3>
+<form class="space-y-6" onsubmit="event.preventDefault(); showToast('Kata sandi berhasil diperbarui!');">
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Kata Sandi Saat Ini</label>
+<input class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" placeholder="••••••••••••" type="password"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Kata Sandi Baru</label>
+<input class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" placeholder="Minimal 8 karakter" type="password"/>
+</div>
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Konfirmasi Kata Sandi Baru</label>
+<input class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" placeholder="Ulangi kata sandi baru" type="password"/>
+</div>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="bg-primary text-on-primary px-6 py-3 rounded-xl text-label-md font-semibold hover:opacity-90 transition-opacity flex items-center gap-2" type="submit">
+<span class="material-symbols-outlined text-[18px]">vpn_key</span> Perbarui Kata Sandi
+            </button>
+</div>
+</form>
+</div>
+</div>
+</div>
+<!-- TAB 2: Notification Center & FCM Devices -->
+<div class="tab-content hidden grid grid-cols-1 lg:grid-cols-3 gap-8" id="tab-notifications">
+<!-- Notification Center (2 cols) -->
+<div class="lg:col-span-2 bg-surface-container-low p-8 rounded-3xl shadow-sm flex flex-col">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Pusat Notifikasi</h3>
+<p class="text-body-md text-on-surface-variant">Pesan sistem, pengingat tagihan, dan mutasi keuangan terbaru.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-high px-4 py-2 rounded-xl text-label-md font-medium hover:bg-surface-container transition-colors" onclick="markAllRead()">Tandai Dibaca</button>
+<button class="bg-error-container/30 text-error px-4 py-2 rounded-xl text-label-md font-medium hover:bg-error-container/50 transition-colors" onclick="clearNotifications()">Hapus Semua</button>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-6 border-b border-surface-variant/20 pb-4">
+<button class="px-4 py-1.5 rounded-lg bg-primary text-on-primary text-label-sm font-semibold">Semua (3)</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high text-label-sm font-semibold">Belum Dibaca (2)</button>
+<button class="px-4 py-1.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high text-label-sm font-semibold">Tagihan &amp; Cicilan</button>
+</div>
+<div class="space-y-4 flex-1">
+<!-- Notification Item 1 -->
+<div class="p-4 rounded-2xl bg-surface-container flex items-start gap-4 relative">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-label-md font-semibold text-on-surface">Jatuh Tempo Cicilan KPR</h4>
+<span class="text-body-sm text-on-surface-variant">10 menit lalu</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-1">Cicilan rumah bulan Oktober sebesar Rp 4.500.000 akan jatuh tempo besok pagi pukul 10:00 WIB.</p>
+</div>
+<span class="absolute top-4 right-4 w-2.5 h-2.5 rounded-full bg-error"></span>
+</div>
+<!-- Notification Item 2 -->
+<div class="p-4 rounded-2xl bg-surface-container flex items-start gap-4 relative">
+<div class="w-10 h-10 rounded-xl bg-primary-container text-inverse-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">south_west</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-label-md font-semibold text-on-surface">Uang Masuk: Gaji Bulanan</h4>
+<span class="text-body-sm text-on-surface-variant">2 jam lalu</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-1">Transfer dana masuk Rp 18.500.000 dari PT Solusi Finansial Indonesia berhasil dicatat.</p>
+</div>
+<span class="absolute top-4 right-4 w-2.5 h-2.5 rounded-full bg-error"></span>
+</div>
+<!-- Notification Item 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-low opacity-75 flex items-start gap-4">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">security</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<h4 class="text-label-md font-semibold text-on-surface">Perangkat Baru Terdeteksi</h4>
+<span class="text-body-sm text-on-surface-variant">Kemarin</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-1">Login berhasil dari MacBook Pro M2 (Bandung, ID) melalui FCM Cloud Messaging.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- FCM Registered Devices -->
+<div class="bg-surface-container-low p-8 rounded-3xl shadow-sm flex flex-col">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Perangkat Terdaftar (FCM)</h3>
+<p class="text-body-md text-on-surface-variant mb-6">Manajemen token Firebase Cloud Messaging yang terhubung ke akun Anda.</p>
+<div class="space-y-4 flex-1">
+<!-- Device 1 -->
+<div class="p-4 rounded-2xl bg-surface-container flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px] text-secondary">smartphone</span>
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">iPhone 15 Pro Max</h4>
+<p class="text-body-sm text-on-surface-variant">iOS 17.5 • FCM Token Active</p>
+</div>
+</div>
+<span class="bg-secondary/10 text-secondary text-xs px-2.5 py-1 rounded-full font-semibold">Current</span>
+</div>
+<div class="text-[11px] font-mono text-outline truncate bg-surface p-2 rounded-lg">
+            fcm_token_99a8bc76d5e4f3a2b10987
+          </div>
+<button class="text-error text-label-sm font-semibold text-left hover:underline" onclick="revokeDevice('iPhone 15 Pro Max')">Cabut Akses FCM</button>
+</div>
+<!-- Device 2 -->
+<div class="p-4 rounded-2xl bg-surface-container flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-[24px] text-on-surface-variant">laptop_mac</span>
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">MacBook Pro 14"</h4>
+<p class="text-body-sm text-on-surface-variant">macOS Sonoma • Active 2h ago</p>
+</div>
+</div>
+</div>
+<div class="text-[11px] font-mono text-outline truncate bg-surface p-2 rounded-lg">
+            fcm_token_44b3c2d1e0f9a8b7c6d5e4
+          </div>
+<button class="text-error text-label-sm font-semibold text-left hover:underline" onclick="revokeDevice('MacBook Pro 14')">Cabut Akses FCM</button>
+</div>
+</div>
+</div>
+</div>
+<!-- TAB 3: Preferences & PWA -->
+<div class="tab-content hidden grid grid-cols-1 lg:grid-cols-2 gap-8" id="tab-preferences">
+<div class="bg-surface-container-low p-8 rounded-3xl shadow-sm">
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Konfigurasi Pengingat &amp; Otomasi</h3>
+<p class="text-body-md text-on-surface-variant mb-6">Atur jadwal pengiriman notifikasi otomatis untuk menjaga kesehatan keuangan.</p>
+<div class="space-y-6">
+<div class="flex items-center justify-between p-4 rounded-2xl bg-surface-container">
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Daily Financial Reminder</h4>
+<p class="text-body-sm text-on-surface-variant">Pengingat harian untuk mencatat pengeluaran harian.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-surface-container">
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Bill &amp; Installment Alert</h4>
+<p class="text-body-sm text-on-surface-variant">Notifikasi otomatis H-3 sebelum tagihan jatuh tempo.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 rounded-2xl bg-surface-container">
+<div>
+<h4 class="text-label-md font-semibold text-on-surface">Budget Warning (80% Limit)</h4>
+<p class="text-body-sm text-on-surface-variant">Peringatan saat kategori pengeluaran mencapai 80% anggaran.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-high peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-secondary"></div>
+</label>
+</div>
+<div class="grid grid-cols-2 gap-4 pt-2">
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Jam Pengingat Harian</label>
+<input class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium" type="time" value="20:00"/>
+</div>
+<div>
+<label class="block text-label-md font-medium text-on-surface mb-2">Zona Waktu</label>
+<select class="w-full bg-surface-container border-0 px-4 py-3 rounded-xl text-on-surface focus:ring-2 focus:ring-secondary outline-none font-medium">
+<option>WIB (GMT+7)</option>
+<option>WITA (GMT+8)</option>
+<option>WIT (GMT+9)</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- PWA Installation -->
+<div class="bg-surface-container-low p-8 rounded-3xl shadow-sm flex flex-col justify-between">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface mb-2">Progressive Web App (PWA)</h3>
+<p class="text-body-md text-on-surface-variant mb-6">Install aplikasi Financial Recording ke perangkat desktop atau mobile Anda untuk akses offline instan dan performa native.</p>
+<div class="p-6 rounded-2xl bg-primary-container text-inverse-primary mb-6 flex items-center gap-4">
+<span class="material-symbols-outlined text-[40px]">install_desktop</span>
+<div>
+<h4 class="text-headline-sm font-semibold">Siap Diinstall</h4>
+<p class="text-body-sm opacity-90">Mendukung push notification FCM native, background sync, dan cache penyimpanan lokal.</p>
+</div>
+</div>
+<div class="space-y-3 text-body-md text-on-surface-variant">
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">check</span> Akses langsung dari Home Screen</div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">check</span> Berjalan lancar saat offline</div>
+<div class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[18px]">check</span> Sinkronisasi otomatis Firestore real-time</div>
+</div>
+</div>
+<div class="pt-8">
+<button class="w-full bg-secondary text-on-secondary py-4 rounded-xl text-label-md font-semibold hover:opacity-90 transition-opacity flex items-center justify-center gap-2 shadow-lg" onclick="installPWA()">
+<span class="material-symbols-outlined text-[20px]">download</span> Install PWA Sekarang
+        </button>
+</div>
+</div>
+</div>
+<!-- TAB 4: Financial Calendar -->
+<div class="tab-content hidden flex flex-col gap-8" id="tab-calendar">
+<div class="bg-surface-container-low p-8 rounded-3xl shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+<div>
+<h3 class="text-headline-md font-headline-md text-on-surface">Kalender Keuangan Interaktif</h3>
+<p class="text-body-md text-on-surface-variant">Oktober 2024 — Jadwal gajian, tagihan, cicilan, dan tabungan.</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="flex items-center bg-surface-container p-1 rounded-xl">
+<button class="px-4 py-2 bg-surface text-on-surface rounded-lg text-label-md font-semibold shadow-sm">Bulan</button>
+<button class="px-4 py-2 text-on-surface-variant rounded-lg text-label-md font-semibold">Minggu</button>
+</div>
+<button class="bg-primary text-on-primary px-4 py-2.5 rounded-xl text-label-md font-semibold hover:opacity-90 transition-opacity flex items-center gap-2" onclick="openAddEventModal()">
+<span class="material-symbols-outlined text-[18px]">add</span> Tambah Agenda
+          </button>
+</div>
+</div>
+<!-- Calendar Grid View -->
+<div class="grid grid-cols-7 gap-3 mb-4 text-center">
+<div class="text-label-md font-semibold text-on-surface-variant py-2">Senin</div>
+<div class="text-label-md font-semibold text-on-surface-variant py-2">Selasa</div>
+<div class="text-label-md font-semibold text-on-surface-variant py-2">Rabu</div>
+<div class="text-label-md font-semibold text-on-surface-variant py-2">Kamis</div>
+<div class="text-label-md font-semibold text-on-surface-variant py-2">Jumat</div>
+<div class="text-label-md font-semibold text-error py-2">Sabtu</div>
+<div class="text-label-md font-semibold text-error py-2">Minggu</div>
+</div>
+<div class="grid grid-cols-7 gap-3">
+<!-- Week 1 -->
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px] opacity-40">
+<span class="text-body-sm font-semibold text-on-surface-variant">30</span>
+</div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]">
+<span class="text-body-sm font-semibold text-on-surface">1</span>
+<div class="mt-2 bg-secondary/10 text-secondary text-[11px] p-1.5 rounded-lg font-medium">Gajian PT Solusi (Rp 18.5jt)</div>
+</div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">2</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]">
+<span class="text-body-sm font-semibold text-on-surface">3</span>
+<div class="mt-2 bg-error-container text-error text-[11px] p-1.5 rounded-lg font-medium">Cicilan KPR (Rp 4.5jt)</div>
+</div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">4</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">5</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">6</span></div>
+<!-- Week 2 -->
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">7</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">8</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]">
+<span class="text-body-sm font-semibold text-on-surface">9</span>
+<div class="mt-2 bg-tertiary-fixed text-on-tertiary-fixed text-[11px] p-1.5 rounded-lg font-medium">Auto-debit Tabungan (Rp 2jt)</div>
+</div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">10</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">11</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">12</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">13</span></div>
+<!-- Week 3 -->
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">14</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]">
+<span class="text-body-sm font-semibold text-on-surface">15</span>
+<div class="mt-2 bg-error-container text-error text-[11px] p-1.5 rounded-lg font-medium">Tagihan Kartu Kredit</div>
+</div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">16</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">17</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">18</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">19</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">20</span></div>
+<!-- Week 4 (Active Today) -->
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">21</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">22</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">23</span></div>
+<div class="bg-surface-container-high ring-2 ring-secondary p-3 rounded-2xl min-h-[110px] relative">
+<span class="text-body-sm font-bold text-secondary">24 (Hari Ini)</span>
+<div class="mt-2 bg-primary text-on-primary text-[11px] p-1.5 rounded-lg font-medium">Meeting CFO &amp; Audit</div>
+</div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">25</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">26</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">27</span></div>
+<!-- Week 5 -->
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">28</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">29</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]"><span class="text-body-sm font-semibold text-on-surface">30</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px]">
+<span class="text-body-sm font-semibold text-on-surface">31</span>
+<div class="mt-2 bg-tertiary-fixed text-on-tertiary-fixed text-[11px] p-1.5 rounded-lg font-medium">Evaluasi Bulanan</div>
+</div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px] opacity-40"><span class="text-body-sm font-semibold text-on-surface-variant">1</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px] opacity-40"><span class="text-body-sm font-semibold text-on-surface-variant">2</span></div>
+<div class="bg-surface-container p-3 rounded-2xl min-h-[110px] opacity-40"><span class="text-body-sm font-semibold text-on-surface-variant">3</span></div>
+</div>
+</div>
+</div>
+<!-- Footer Audit Trail -->
+<div class="mt-12 pt-8 border-t border-surface-variant/20 flex flex-col md:flex-row items-center justify-between gap-4 text-body-sm text-on-surface-variant">
+<div>Financial Recording By Randy — Personal Financial Management System</div>
+<div class="flex items-center gap-3 font-mono text-xs">
+<span class="flex items-center gap-1 text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">verified_user</span> SHA-256 Secure Hash
+      </span>
+<span>•</span>
+<span>Audit Trail: #9a8b76c5d4</span>
+</div>
+</div>
+<!-- Modal Avatar Upload & Crop -->
+<div class="fixed inset-0 bg-primary/40 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4" id="avatar-modal">
+<div class="bg-surface p-8 rounded-3xl max-w-md w-full shadow-2xl flex flex-col gap-6">
+<div class="flex items-center justify-between">
+<h3 class="text-headline-md font-headline-md text-on-surface">Ganti Foto Profil</h3>
+<button class="material-symbols-outlined text-on-surface-variant cursor-pointer" onclick="closeAvatarModal()">close</button>
+</div>
+<div class="border-2 border-dashed border-outline-variant rounded-2xl p-8 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-[48px] text-on-surface-variant mb-2">cloud_upload</span>
+<p class="text-label-md font-semibold text-on-surface">Seret foto ke sini atau klik untuk browse</p>
+<p class="text-body-sm text-on-surface-variant mt-1">Format PNG, JPG max 5MB. Sinkron otomatis Firebase Storage UID path.</p>
+</div>
+<div class="flex justify-end gap-3">
+<button class="px-5 py-2.5 rounded-xl text-label-md font-medium text-on-surface hover:bg-surface-container" onclick="closeAvatarModal()">Batal</button>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-xl text-label-md font-semibold" onclick="closeAvatarModal(); showToast('Foto profil berhasil diunggah ke Firebase Storage!');">Unggah &amp; Simpan</button>
+</div>
+</div>
+</div>
+<!-- Toast Notification -->
+<div class="fixed bottom-8 right-8 bg-inverse-surface text-inverse-on-surface px-6 py-4 rounded-2xl shadow-xl flex items-center gap-3 translate-y-24 opacity-0 transition-all duration-300 z-50" id="toast">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-label-md font-medium" id="toast-msg">Berhasil disimpan</span>
+</div>
+<!-- Client-side Interactive Script -->
+<script>
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+
+      ['profile', 'notifications', 'preferences', 'calendar'].forEach(t => {
+        const btn = document.getElementById('btn-' + t);
+        if (t === tabId) {
+          btn.className = "flex items-center gap-2 px-5 py-3 rounded-xl font-label-md transition-all bg-primary text-on-primary shadow-sm whitespace-nowrap";
+        } else {
+          btn.className = "flex items-center gap-2 px-5 py-3 rounded-xl font-label-md transition-all text-on-surface-variant hover:bg-surface-container-high whitespace-nowrap";
+        }
+      });
+    }
+
+    function openAvatarModal() {
+      document.getElementById('avatar-modal').classList.remove('hidden');
+    }
+
+    function closeAvatarModal() {
+      document.getElementById('avatar-modal').classList.add('hidden');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-24', 'opacity-0');
+      setTimeout(() => {
+        toast.classList.add('translate-y-24', 'opacity-0');
+      }, 3000);
+    }
+
+    function triggerSync() {
+      showToast('Sinkronisasi Cloud Firestore berhasil! SHA-256 terverifikasi.');
+    }
+
+    function markAllRead() {
+      showToast('Semua notifikasi ditandai sudah dibaca.');
+    }
+
+    function clearNotifications() {
+      showToast('Pusat notifikasi dibersihkan.');
+    }
+
+    function revokeDevice(deviceName) {
+      showToast('Akses FCM untuk ' + deviceName + ' berhasil dicabut.');
+    }
+
+    function installPWA() {
+      showToast('PWA sedang diinstall ke perangkat Anda...');
+    }
+
+    function openAddEventModal() {
+      showToast('Form Tambah Agenda Kalender dibuka.');
+    }
+  </script>
+</div></main></div><script>
+  const translations = {
+    id: {
+      dashboard: "Dashboard",
+      transactions: "Transaksi",
+      income: "Uang Masuk",
+      expense: "Uang Keluar",
+      transfer: "Transfer Antar Rekening",
+      accounts: "Rekening & Dompet",
+      bills: "Cicilan & Tagihan",
+      savings: "Tabungan",
+      debts: "Utang & Piutang",
+      budget: "Anggaran Bulanan",
+      reports: "Laporan Keuangan",
+      analytics: "Analisis",
+      calendar: "Kalender",
+      categories: "Kategori",
+      notifications: "Notifikasi",
+      settings: "Pengaturan",
+      logout: "Keluar",
+      date: "Kamis, 24 Oktober 2024",
+      quick_add: "Quick Add",
+      pro_member: "Pro Member",
+      main_dashboard: "Dashboard Utama",
+      dashboard_subtitle: "Ringkasan kesehatan finansial dan aktivitas kas terbaru Anda.",
+      today: "Hari Ini",
+      this_week: "Minggu Ini",
+      this_month: "Bulan Ini",
+      this_year: "Tahun Ini",
+      total_balance: "Total Saldo",
+      balance_trend: "+12.4% dari bulan lalu",
+      total_income: "Total Uang Masuk",
+      income_stable: "Pendapatan stabil",
+      total_expense: "Total Uang Keluar",
+      expense_trend: "-4.2% dari batas anggaran",
+      remaining_cash: "Sisa Arus Kas",
+      surplus_healthy: "Surplus sehat",
+      total_savings: "Total Tabungan",
+      savings_target: "85% dari target",
+      total_liabilities: "Total Kewajiban",
+      due_soon: "Jatuh tempo 5 hari lagi",
+      chart_title: "Analisis Arus Kas & Tren",
+      chart_subtitle: "Perbandingan pemasukan vs pengeluaran 6 bulan terakhir",
+      legend_income: "Uang Masuk",
+      legend_expense: "Uang Keluar",
+      month_may: "Mei",
+      month_aug: "Agu",
+      month_oct: "Okt",
+      smart_insights: "Smart Insights",
+      insights_subtitle: "Analisis otomatis kondisi finansial Anda bulan ini.",
+      insight_1_title: "Pengeluaran Terkendali",
+      insight_1_desc: "Pengeluaran bulan ini terkendali dengan baik, turun 4.2%.",
+      insight_2_title: "Kategori Tertinggi",
+      insight_2_desc: "Makanan & Minuman (Rp 1.850.000) mendominasi pengeluaran.",
+      insight_3_title: "Target Tabungan",
+      insight_3_desc: "Tabungan bulan ini mencapai 85% dari target yang ditentukan.",
+      view_full_report: "Lihat Laporan Lengkap",
+      recent_transactions: "Transaksi Terbaru",
+      recent_transactions_subtitle: "Daftar mutasi kas masuk dan keluar terakhir",
+      view_all: "Lihat Semua",
+      add_transaction: "Tambah Transaksi",
+      th_date: "Tanggal",
+      th_name: "Nama Transaksi",
+      th_category: "Kategori",
+      th_account: "Rekening",
+      th_type: "Jenis",
+      th_amount: "Nominal (Rp)",
+      th_status: "Status",
+      th_note: "Keterangan",
+      cat_salary: "Gaji",
+      cat_food: "Makanan & Minuman",
+      cat_entertainment: "Hiburan",
+      cat_receivable: "Piutang",
+      cat_bill: "Tagihan",
+      type_in: "Masuk",
+      type_out: "Keluar",
+      status_success: "Berhasil",
+      status_pending: "Pending",
+      note_1: "Gaji bulan Oktober",
+      note_2: "Belanja bulanan dapur",
+      note_3: "Auto-debit bulanan",
+      note_4: "Cicilan ke-1",
+      note_5: "Token rumah lantai 2",
+      pagination_info: "Menampilkan 5 dari 48 transaksi",
+      prev: "Sebelumnya",
+      next: "Selanjutnya"
+    },
+    en: {
+      dashboard: "Dashboard",
+      transactions: "Transactions",
+      income: "Income",
+      expense: "Expense",
+      transfer: "Bank Transfer",
+      accounts: "Accounts & Wallets",
+      bills: "Bills & Installments",
+      savings: "Savings",
+      debts: "Debts & Receivables",
+      budget: "Monthly Budget",
+      reports: "Financial Reports",
+      analytics: "Analytics",
+      calendar: "Calendar",
+      categories: "Categories",
+      notifications: "Notifications",
+      settings: "Settings",
+      logout: "Logout",
+      date: "Thursday, October 24, 2024",
+      quick_add: "Quick Add",
+      pro_member: "Pro Member",
+      main_dashboard: "Main Dashboard",
+      dashboard_subtitle: "Summary of your financial health and recent cash activity.",
+      today: "Today",
+      this_week: "This Week",
+      this_month: "This Month",
+      this_year: "This Year",
+      total_balance: "Total Balance",
+      balance_trend: "+12.4% from last month",
+      total_income: "Total Income",
+      income_stable: "Stable income",
+      total_expense: "Total Expense",
+      expense_trend: "-4.2% from budget limit",
+      remaining_cash: "Remaining Cash Flow",
+      surplus_healthy: "Healthy surplus",
+      total_savings: "Total Savings",
+      savings_target: "85% of target",
+      total_liabilities: "Total Liabilities",
+      due_soon: "Due in 5 days",
+      chart_title: "Cash Flow Analysis & Trends",
+      chart_subtitle: "Comparison of income vs expenses for the last 6 months",
+      legend_income: "Income",
+      legend_expense: "Expense",
+      month_may: "May",
+      month_aug: "Aug",
+      month_oct: "Oct",
+      smart_insights: "Smart Insights",
+      insights_subtitle: "Automated analysis of your financial condition this month.",
+      insight_1_title: "Controlled Expenses",
+      insight_1_desc: "This month's expenses are well controlled, down 4.2%.",
+      insight_2_title: "Top Category",
+      insight_2_desc: "Food & Beverage (Rp 1,850,000) dominates expenses.",
+      insight_3_title: "Savings Target",
+      insight_3_desc: "Savings this month reached 85% of the specified target.",
+      view_full_report: "View Full Report",
+      recent_transactions: "Recent Transactions",
+      recent_transactions_subtitle: "List of latest cash inflow and outflow mutations",
+      view_all: "View All",
+      add_transaction: "Add Transaction",
+      th_date: "Date",
+      th_name: "Transaction Name",
+      th_category: "Category",
+      th_account: "Account",
+      th_type: "Type",
+      th_amount: "Amount (Rp)",
+      th_status: "Status",
+      th_note: "Note",
+      cat_salary: "Salary",
+      cat_food: "Food & Beverage",
+      cat_entertainment: "Entertainment",
+      cat_receivable: "Receivable",
+      cat_bill: "Bills",
+      type_in: "In",
+      type_out: "Out",
+      status_success: "Success",
+      status_pending: "Pending",
+      note_1: "October Salary",
+      note_2: "Monthly grocery shopping",
+      note_3: "Monthly auto-debit",
+      note_4: "1st Installment",
+      note_5: "Electricity token 2nd floor",
+      pagination_info: "Showing 5 of 48 transactions",
+      prev: "Previous",
+      next: "Next"
+    }
+  };
+
+  document.getElementById('language-select').addEventListener('change', function(e) {
+    const lang = e.target.value;
+    const dict = translations[lang] || translations['id'];
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) {
+        el.textContent = dict[key];
+      }
+    });
+  });
+</script></body></html>

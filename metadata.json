@@ -1,0 +1,6 @@
+{
+  "name": "Financial Recording by Randy",
+  "description": "Personal Financial Management System & Professional Ledger by Randy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
